@@ -624,7 +624,14 @@ class FrontEndFileHandler extends Handler
 					{
 						$url .= '?t=' . filemtime($file->fileFullPath);
 					}
-					$result[] = array('file' => $url);
+
+					$attrs = '';
+					if ($file->jstype)
+					{
+						$attrs = ' type="' . $file->jstype . '"';
+					}
+
+					$result[] = array('file' => $url, 'attrs' => $attrs);
 				}
 				else
 				{
